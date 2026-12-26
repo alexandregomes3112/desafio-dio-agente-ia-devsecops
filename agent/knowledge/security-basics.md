@@ -26,7 +26,7 @@ Vulnerabilidade não é risco. A mesma falha pesa diferente em um programa local
 - **CWE** ([cwe.mitre.org](https://cwe.mitre.org)): tipos de fraqueza de software e hardware.
 - **CVE** ([cve.org](https://www.cve.org)): uma falha específica em um produto específico.
 - **CVSS** ([first.org/cvss](https://www.first.org/cvss/)): padrão de pontuação de severidade. A matriz da skill é uma simplificação didática e não substitui o CVSS.
-- **OWASP Top 10** ([owasp.org](https://owasp.org/Top10/)): principais riscos em aplicações web. Na edição 2025, injeção é a categoria A05.
+- **OWASP Top 10** ([owasp.org](https://owasp.org/Top10/)): principais riscos em aplicações web. Use a edição 2025, em que controle de acesso é A01, falhas criptográficas é A04, injeção é A05 e falhas de autenticação é A07.
 - **MITRE ATT&CK** ([attack.mitre.org](https://attack.mitre.org)): táticas e técnicas usadas por atacantes reais.
 
 ## Boas práticas

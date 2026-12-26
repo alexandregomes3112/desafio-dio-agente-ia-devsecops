@@ -4,6 +4,8 @@
 
 Alteração revisada: [lab/exemplos/alteracao-insegura.diff](../../lab/exemplos/alteracao-insegura.diff). Nesta revisão o agente apontou que os testes da época não pegavam a regressão. O teste `test_injecao_union_bloqueada` foi criado a partir disso.
 
+O hash `cd287d8` citado na resposta é anterior à reescrita do autor dos commits. Ele corresponde ao commit `fix(lab): corrige SQL Injection com consulta parametrizada`.
+
 ---
 
 ## 🧑 Pergunta

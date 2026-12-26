@@ -60,6 +60,12 @@ A entrada `admin' --` libera o acesso sem a senha.
 
 ![Falha explorada no laboratório](docs/evidencias/prints/01-sqli-explorado.png)
 
+### Falha bloqueada após a correção
+
+A mesma entrada `admin' --` é negada na versão corrigida.
+
+![Falha bloqueada após a correção](docs/evidencias/prints/02-sqli-bloqueado.png)
+
 ### Testes
 
 Os 6 testes passando.
