@@ -1,0 +1,13 @@
+--- a/lab/02-corrigido/app.py
++++ b/lab/02-corrigido/app.py
+@@ -22,8 +22,8 @@
+ 
+ def login(conn, usuario, senha):
+     # Os valores vão separados do SQL e nunca são interpretados como comando.
+-    linha = conn.execute("SELECT salt, hash FROM usuarios WHERE usuario = ?",
+-                         (usuario,)).fetchone()
++    linha = conn.execute(f"SELECT salt, hash FROM usuarios WHERE usuario = '{usuario}'"
++                         ).fetchone()
+     # Calcula o hash mesmo sem usuário, para o tempo não revelar quem existe.
+     salt, esperado = linha or (bytes(16), bytes(64))
+     calculado = gerar_hash(senha, salt)
