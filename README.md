@@ -117,8 +117,8 @@ As duas camadas se complementam. Na prática, a revisão do agente mostrou que o
 2. Clone este repositório e abra o agente **dentro da pasta do projeto** (por exemplo, no terminal do VS Code):
 
    ```bash
-   git clone https://github.com/alexandregomes3112/desafio-dio_Agente_IA_DevSecOPS.git
-   cd desafio-dio_Agente_IA_DevSecOPS
+   git clone https://github.com/alexandregomes3112/desafio-dio-agente-ia-devsecops.git
+   cd desafio-dio-agente-ia-devsecops
    claude
    ```
 
