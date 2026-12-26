@@ -1,4 +1,5 @@
 """Login de laboratório, versão corrigida. NÃO use em produção."""
+import getpass
 import hashlib
 import hmac
 import os
@@ -33,5 +34,5 @@ def login(conn, usuario, senha):
 if __name__ == "__main__":
     conn = criar_banco()
     usuario = input("Usuário: ")
-    senha = input("Senha: ")
+    senha = getpass.getpass("Senha: ")
     print("Acesso liberado" if login(conn, usuario, senha) else "Acesso negado")
