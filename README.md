@@ -16,6 +16,74 @@ Em segurança, a resposta rápida costuma ser a errada: um comando de firewall s
 | Mesma pergunta sem o DIO Agent | Entregou um roteiro longo de comandos sem conhecer o ambiente | [Comparação](docs/evidencias/04-comparacao-sem-o-dio-agent.md) |
 | Alteração que "simplifica" a consulta | Bloqueou o merge e apontou uma lacuna nos testes | [Revisão](docs/evidencias/05-revisao-de-alteracao.md) |
 
+## Prints
+
+### Contexto antes do comando
+
+Diante do servidor Ubuntu, o agente pergunta como é o acesso antes de sugerir qualquer comando.
+
+![Contexto antes do comando](docs/evidencias/prints/08-perguntas-de-contexto.png)
+
+### A mesma pergunta em um chat genérico
+
+No ChatGPT, sem o DIO Agent, a resposta já parte para um plano de 10 camadas sem perguntar o contexto.
+
+![A mesma pergunta em um chat genérico](docs/evidencias/prints/11-chat-generico.png)
+
+### Avaliação de risco
+
+Depois da resposta, a severidade sai do impacto e da probabilidade, e os primeiros comandos só consultam.
+
+![Avaliação de risco](docs/evidencias/prints/09-avaliacao-de-risco.png)
+
+### Análise do app.py
+
+Achado, classificação, exploração mínima e início do código reescrito.
+
+![Análise do app.py](docs/evidencias/prints/05-analise-achado.png)
+
+### Nova varredura
+
+SQL Injection mitigado, com testes e Bandit executados pelo agente.
+
+![Nova varredura](docs/evidencias/prints/07-revalidacao-mitigado.png)
+
+### Revisão antes do merge
+
+A alteração insegura é bloqueada.
+
+![Revisão antes do merge](docs/evidencias/prints/10-revisao-bloquear.png)
+
+### Falha explorada no laboratório
+
+A entrada `admin' --` libera o acesso sem a senha.
+
+![Falha explorada no laboratório](docs/evidencias/prints/01-sqli-explorado.png)
+
+### Testes
+
+Os 6 testes passando.
+
+![Testes](docs/evidencias/prints/03-testes.png)
+
+### Análise estática
+
+O Bandit acusa B608 na versão vulnerável e nada na corrigida.
+
+![Análise estática](docs/evidencias/prints/04-bandit.png)
+
+### Pipeline
+
+O fluxo DevSecOps no GitHub Actions.
+
+![Pipeline](docs/evidencias/prints/12-pipeline-verde.png)
+
+### Repositório
+
+Publicado e público.
+
+![Repositório](docs/evidencias/prints/13-repositorio.png)
+
 ## O que foi criado e alterado
 
 | Arquivo | Mudança |
