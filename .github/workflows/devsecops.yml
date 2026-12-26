@@ -1,0 +1,35 @@
+name: DevSecOps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  seguranca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Testes (a falha existe na versão 01 e não existe na 02)
+        run: python -m unittest discover -s lab -v
+
+      - name: Instalar Bandit (análise estática)
+        run: pip install bandit==1.9.4
+
+      - name: Gate de segurança no código corrigido
+        run: bandit -r lab/02-corrigido
+
+      - name: Prova de que o gate detecta a versão vulnerável
+        run: |
+          if bandit -r lab/01-vulneravel -f txt -o relatorio.txt; then
+            echo "O Bandit deveria ter reprovado a versão vulnerável"
+            exit 1
+          fi
+          grep B608 relatorio.txt
