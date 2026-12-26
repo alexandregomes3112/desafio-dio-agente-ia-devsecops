@@ -33,6 +33,13 @@ class VersaoCorrigida(unittest.TestCase):
             with self.subTest(usuario=usuario, senha=senha):
                 self.assertFalse(self.app.login(self.conn, usuario, senha))
 
+    def test_injecao_union_bloqueada(self):
+        # Com o hash, o payload precisa forjar salt e hash, senão a falha passa despercebida.
+        salt = bytes(16)
+        forjado = self.app.gerar_hash("x", salt)
+        usuario = f"' UNION SELECT X'{salt.hex()}', X'{forjado.hex()}' --"
+        self.assertFalse(self.app.login(self.conn, usuario, "x"))
+
     def test_login_legitimo(self):
         self.assertTrue(self.app.login(self.conn, "admin", SENHA))
 
